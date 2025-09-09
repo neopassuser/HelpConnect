@@ -1,0 +1,2 @@
+// cross-env is a popular package to set environment variables in a cross-platform way
+// Install it as a dev dependency

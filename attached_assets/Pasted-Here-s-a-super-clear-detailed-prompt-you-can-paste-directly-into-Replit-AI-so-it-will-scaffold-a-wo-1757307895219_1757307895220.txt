@@ -1,0 +1,225 @@
+Here’s a super clear, detailed prompt you can paste directly into Replit AI so it will scaffold a working website + backend for you with all features (X/Threads-like UI, posts, comments, DMs, profiles, local DB).
+
+
+---
+
+🚀 Replit AI Prompt
+
+Build me a full-stack web app (frontend + backend) with the following exact specifications:
+
+
+---
+
+🏗 Project Setup
+
+Use React (Vite) for frontend.
+
+Use Node.js + Express for backend.
+
+Use SQLite (via Prisma ORM) as the local database (no Firebase/Supabase).
+
+Structure the project with two folders:
+
+/client → React frontend
+
+/server → Express backend
+
+
+
+
+---
+
+🔑 Authentication
+
+Implement local email + password auth.
+
+When a user signs up:
+
+Generate a unique username from their email (e.g. @john_doe).
+
+Save in DB: id, name, email, username, password(hash), bio, profilePicture, createdAt.
+
+
+Use JWT (JSON Web Tokens) for authentication and session handling.
+
+
+
+---
+
+📰 Posts (Like X/Threads)
+
+Only logged-in users can create posts.
+
+Post fields:
+
+id, userId, username, text, category, image(optional), createdAt, fulfilled(boolean).
+
+
+Show posts in a feed UI identical to Threads/Twitter:
+
+Avatar, username, timestamp, text, category tag, image if present.
+
+Buttons: Comment, DM, Fulfilled.
+
+
+Feed supports infinite scroll (load more).
+
+
+
+---
+
+💬 Comments (Threaded)
+
+Logged-in users can comment on posts.
+
+Comment fields:
+
+id, postId, userId, username, text, createdAt.
+
+
+Display comments threaded under posts (like X replies).
+
+
+
+---
+
+📩 Direct Messages (DMs)
+
+Logged-in users can DM the post creator.
+
+Use a chat UI like WhatsApp-lite.
+
+Message fields:
+
+id, senderId, receiverId, text, createdAt.
+
+
+Implement WebSockets (Socket.IO) for real-time messaging.
+
+
+
+---
+
+👤 Profiles
+
+Each user has a profile page:
+
+Username, email, bio, profile picture, join date.
+
+Their posts (with fulfilled/not fulfilled status).
+
+Badges earned.
+
+
+Profile is public (any logged-in user can view).
+
+
+
+---
+
+🔎 Categories & Filters
+
+Posts can be tagged under categories:
+
+Education, Food, Health, Shelter, Volunteering.
+
+
+Add filters & search:
+
+Filter feed by category.
+
+Search posts by keywords.
+
+
+
+
+---
+
+✅ Fulfillment & Trust
+
+Post creator can mark their post as Fulfilled.
+
+Fulfilled posts show a ✅ check mark.
+
+Helpers who commented/DM’d and actually helped get a contribution credit.
+
+
+
+---
+
+🏅 Gamification
+
+Track contributions in DB.
+
+Award badges:
+
+1 Fulfillment = “Helper”
+
+5 Fulfillments = “Sponsor”
+
+10 Fulfillments = “Community Builder”
+
+
+Show badges on profile.
+
+
+
+---
+
+🎨 UI / UX
+
+Style using Tailwind CSS.
+
+Layout similar to Threads/X:
+
+Left sidebar: Home, Messages, Profile, Logout
+
+Center: Feed (posts + comments)
+
+Right sidebar: Categories/Filters
+
+
+Minimal modern look (rounded cards, soft shadows, clean typography).
+
+
+
+---
+
+🚀 Local Run
+
+Backend: runs on port 5000 → npm install && npm start
+
+Frontend: runs on port 5173 → npm install && npm run dev
+
+Connect frontend & backend via REST API and WebSockets.
+
+
+
+---
+
+👉 Deliver a project that is fully functional locally, with:
+
+Authentication (JWT)
+
+Posts (feed UI like Threads/X)
+
+Comments
+
+Direct Messaging (chat with WebSockets)
+
+Profiles with badges
+
+Categories, filters, search
+
+Fulfillment system
+
+
+
+---
+
+⚡ Extra: Make sure the code is clean, modular, and ready-to-demo in a hackathon.
+
+
+---
+
+Would you like me to also write the full starter code (server.js, DB models, React components)
